@@ -18,9 +18,11 @@ AGENTS.md              # правила, карта кода, карта док�
 .ai/
   project-rules.md     # только если AGENTS перерос бюджет
   glossary.md
-  index.md             # карта Knowledge/Reports: файл → одна строка
+  index.md             # карта Knowledge/Reports: `path.md — зачем читать`
   Memory/              # только длинные задачи: NOW.md — сейчас; STATE.md — снимок прогресса
-  Knowledge/  Reports/
+  Knowledge/
+    Proposals/         # гипотезы, не правила
+  Reports/
 .agents/skills/        # процедуры проекта
 ```
 
