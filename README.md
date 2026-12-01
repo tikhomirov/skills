@@ -38,7 +38,7 @@ Verify recommendations and actual diffs before and after changes. Do not use the
 | Skill | Description | Location |
 |---|---|---|
 | **`seo-getting-started`** | First conversation with a site owner: sites, goals, access and working rules; no audit or recurring checks without consent. | `skills/seo/seo-getting-started` |
-| **`obsidian`** | Precise instructions for Obsidian tools and formats: Markdown, Properties/YAML, wiki links, Bases, Canvas and the application's CLI. | `skills/engineering/obsidian` |
+| **`obsidian`** | Precise instructions for Obsidian tools and formats: Markdown, Properties/YAML, wiki links, Bases, Canvas and the application's CLI. | `skills/tools/obsidian` |
 | **`code-improvement`** | **In development.** Experimental improvement instructions; not a required workflow. | `skills/in-dev/code-improvement` |
 | **`moonshine`** | Comprehensive toolkit for building, configuring, and extending Laravel **MoonShine** admin panels (MoonShine 4.x & 3.x). Deep-dive references for ModelResources, CRUD pages, relationships, FormBuilder, TableBuilder, and Blade components. | `skills/code/moonshine` |
 | **`laraway`** | Core philosophy, conventions, and pragmatic architecture of **The Laravel Way** (laraway.github.io, Laracasts, community practices). Anti-pattern prevention (no cargo-cult repositories, no N+1, lean controllers, native PHP vs magic balance). | `skills/code/laraway` |

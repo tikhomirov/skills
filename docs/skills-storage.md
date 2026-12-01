@@ -8,7 +8,6 @@ skills/
 │   ├── ai-docs-setup/           # контракт проектной памяти (AGENTS.md, .ai/)
 │   ├── dandy-commit/
 │   ├── grill-me/
-│   ├── obsidian/
 │   ├── project-memory/
 │   └── wayfinder/
 ├── in-dev/                      # Не устанавливается и не применяется по умолчанию
@@ -29,7 +28,7 @@ skills/
 │   ├── geo-aeo-llm-poisk/
 │   ├── seo-getting-started/
 │   └── seo-audit-tehnicheskiy-kontentnyy/
-├── tools/{find-skills,web-search}/
+├── tools/{find-skills,obsidian,web-search}/
 └── ui-ux/{dandy-design,frontend-skill,frontend-ui-ux-design}/
 ```
 

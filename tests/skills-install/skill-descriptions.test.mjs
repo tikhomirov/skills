@@ -64,7 +64,7 @@ test('each skill has non-empty description with Use when / Используй tr
     'skills/code/laraway/SKILL.md',
     'skills/code/pest-testing/SKILL.md',
     'skills/code/wordpress-clean-plugin/SKILL.md',
-    'skills/engineering/obsidian/SKILL.md',
+    'skills/tools/obsidian/SKILL.md',
     'skills/engineering/wayfinder/SKILL.md',
     'skills/tools/find-skills/SKILL.md',
     'skills/ui-ux/dandy-design/SKILL.md',
