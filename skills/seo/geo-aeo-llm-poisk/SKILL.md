@@ -4,6 +4,7 @@ description: >-
   Используй, когда нужно подготовить сайт к ответам LLM-поиска (ChatGPT Search,
   Perplexity, Google AI Overviews, Яндекс нейроответы/Алиса): индексация,
   структура, AI-боты в robots.txt, llms.txt. Гарантий цитирования нет.
+version: 1.0.0
 ---
 # Оптимизация под LLM-поиск (GEO/AEO)
 

@@ -2,6 +2,7 @@
 name: api-integrations
 description: Design, implement, secure, and debug robust external API clients, webhook endpoints, idempotency, retry mechanisms, and third-party integrations (iiko, Telegram, payment gateways).
 argument-hint: [integration task description]
+version: 1.0.0
 ---
 
 # Robust API & Webhook Integrations Skill

@@ -2,6 +2,7 @@
 name: main-rule
 description: The main basic system rules of work, the project rules only specify them
 disable-model-invocation: true
+version: 1.0.0
 ---
 
 1. Strictly follow the project rules, but do not limit yourself to them alone.

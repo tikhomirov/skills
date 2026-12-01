@@ -2,6 +2,7 @@
 name: laraway
 description: Инструкции, стандарты и best practices разработки на Laravel (PHP 8.3+, Laravel 11/12+). Use for any Laravel project.
 argument-hint: [task description]
+version: 1.0.0
 ---
 
 # LaraWay: Стандарты и Best Practices Laravel

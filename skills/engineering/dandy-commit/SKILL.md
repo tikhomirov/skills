@@ -1,6 +1,10 @@
 ---
 name: dandy-commit
 description: Use when asking to commit or commit changes
+version: 1.1.0
+dependencies:
+  - laraway
+  - dandy-style
 ---
 
 # Правила создания коммитов

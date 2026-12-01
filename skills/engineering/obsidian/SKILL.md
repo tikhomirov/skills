@@ -1,6 +1,7 @@
 ---
 name: obsidian
 description: База данных проекта в Obsidian. Представления и фильтры, синтаксис Markdown и свойства, CLI автоматизация, канбан и организация баз знаний.
+version: 1.0.0
 ---
 
 # Obsidian Skill

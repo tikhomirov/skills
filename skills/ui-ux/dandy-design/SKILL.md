@@ -1,6 +1,7 @@
 ---
 name: dandy-design
 description: Concise rules for building accessible, fast, delightful UIs. Use these MUST/SHOULD/NEVER rules to guide every UI decision.
+version: 1.0.0
 ---
 
 # Dandy Design

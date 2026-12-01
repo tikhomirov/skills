@@ -1,6 +1,7 @@
 ---
 name: laravel-strict
 description: Use Nuno Maduro's essentials and related Laravel best practices to review and improve PHP/Laravel code
+version: 1.0.0
 ---
 
 # Laravel Strict

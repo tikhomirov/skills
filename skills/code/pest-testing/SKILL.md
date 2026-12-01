@@ -2,6 +2,7 @@
 name: pest-testing
 description: Design, write, review, and refactor Pest PHP v3/v4 tests for Laravel applications, including feature tests, unit tests, architecture tests, datasets, and mock fakes.
 argument-hint: [test task description]
+version: 1.0.0
 ---
 
 # Pest Testing for Laravel Skill
