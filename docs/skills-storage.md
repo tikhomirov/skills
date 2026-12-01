@@ -12,8 +12,10 @@ skills/
 │   ├── obsidian/
 │   └── wayfinder/
 ├── in-dev/                      # Не устанавливается и не применяется по умолчанию
+│   ├── autoprompt-workflow/
 │   ├── code-improvement/
-│   └── project-workshop/
+│   ├── evidence-not-instructions/
+│   └── gated-retries/
 ├── code/
 │   ├── api-integrations/
 │   ├── dandy-style/
