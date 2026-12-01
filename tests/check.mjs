@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
-const files = ['bin/skills-install', 'bin/obsidian-project-framework'];
+const files = ['bin/skills-install'];
 for (const root of ['src', 'tests']) {
   for (const file of fs.readdirSync(root, { recursive: true })) {
     if (file.endsWith('.mjs')) files.push(`${root}/${file}`);

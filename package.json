@@ -1,14 +1,13 @@
 {
   "name": "@tikhomirov/skills",
   "version": "1.2.0",
-  "description": "Thematic Agent Skills collection for coding assistants; includes the experimental OF (Obsidian Framework) project, excluded from default skill installation.",
+  "description": "Thematic Agent Skills collection for coding assistants.",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "bin": {
     "skills-install": "bin/skills-install",
-    "obsidian-project-framework": "bin/obsidian-project-framework",
     "skills": "bin/skills-install",
     "tikhomirov-skills": "bin/skills-install"
   },

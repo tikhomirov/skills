@@ -15,8 +15,8 @@ test('installer help and invalid arguments do not write files', () => {
     const help = run(['--help'], cwd);
     assert.equal(help.status, 0, help.stderr);
     assert.match(help.stdout, /skills-install/);
-    assert.doesNotMatch(help.stdout, /  - (obsidian-framework|code-improvement|project-workshop)\b/);
-    for (const name of ['obsidian-framework', 'code-improvement', 'project-workshop']) {
+    assert.doesNotMatch(help.stdout, /  - (code-improvement|project-workshop)\b/);
+    for (const name of ['code-improvement', 'project-workshop']) {
       const result = run([name], cwd);
       assert.equal(result.status, 1, result.stderr);
       assert.match(result.stderr, /Unknown skill/);
@@ -29,7 +29,7 @@ test('installer help and invalid arguments do not write files', () => {
     for (const args of [['--dry-run'], ['--link-source', '--dry-run']]) {
       const result = run(args, cwd);
       assert.equal(result.status, 0, result.stderr);
-      assert.doesNotMatch(result.stdout, /obsidian-framework|code-improvement|project-workshop/);
+      assert.doesNotMatch(result.stdout, /code-improvement|project-workshop/);
       assert.match(result.stdout, /laraway/);
     }
     assert.deepEqual(fs.readdirSync(cwd), []);
