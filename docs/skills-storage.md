@@ -10,6 +10,7 @@ skills/
 │   ├── dandy-commit/
 │   ├── grill-me/
 │   ├── obsidian/
+│   ├── project-memory/
 │   └── wayfinder/
 ├── in-dev/                      # Не устанавливается и не применяется по умолчанию
 │   ├── autoprompt-workflow/

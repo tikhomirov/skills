@@ -13,6 +13,7 @@
   },
   "files": [
     "skills",
+    "Memory",
     "bin",
     "src",
     "tests/check.mjs",
