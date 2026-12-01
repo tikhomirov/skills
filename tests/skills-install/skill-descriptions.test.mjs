@@ -59,7 +59,6 @@ test('each skill has non-empty description with Use when / Используй tr
   // Пока часть legacy-скиллов без явного триггера — требуем триггер у всех,
   // кроме известного долга; новые/переписанные (ai-docs-setup) в долг не входят.
   const allowedDebt = new Set([
-    'skills/System/main-rule/SKILL.md',
     'skills/code/api-integrations/SKILL.md',
     'skills/code/laravel-strict/SKILL.md',
     'skills/code/laraway/SKILL.md',
