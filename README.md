@@ -49,7 +49,7 @@ Verify recommendations and actual diffs before and after changes. Do not use the
 | **`dandy-style`** | Dandy Code philosophy and 22 structured recipes for clean, idiomatic, readable PHP/Laravel code without unnecessary boilerplate. | `skills/code/dandy-style` |
 | **`dandy-design`** | Concise MUST / SHOULD / NEVER rules for building accessible, responsive, fast, and delightful user interfaces. | `skills/ui-ux/dandy-design` |
 | **`dandy-commit`** | Pre-commit git diff inspector to eliminate style drift, duplicate abstractions, and noisy AI-generated code smells before pushing. | `skills/engineering/dandy-commit` |
-| **`project-memory`** | Shared memory protocol for all agents: global `Memory/` + project `.ai/Memory/`, one fact per file with a `MEMORY.md` index. | `skills/engineering/project-memory` |
+| **`memory-protocol`** | Shared memory protocol for all agents: global `Memory/` + project `.ai/Memory/`, one fact per file with a `MEMORY.md` index. | `skills/engineering/memory-protocol` |
 | **`ai-docs-setup`** | Agent entry points and documentation placement. | `skills/engineering/ai-docs-setup` |
 
 ---

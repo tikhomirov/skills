@@ -11,6 +11,12 @@ Comprehensive guide and patterns for testing modern Laravel applications with **
 
 ---
 
+## 0. Жёсткое правило для PHP
+
+**Для PHP — только Pest.** Пиши тесты через `test()` / `it()`. Голый PHPUnit-класс (`extends TestCase` с `public function test_*`) запрещён.
+
+---
+
 ## 1. Test Architecture & Directory Structure
 
 ```text

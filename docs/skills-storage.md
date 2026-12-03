@@ -8,7 +8,7 @@ skills/
 │   ├── ai-docs-setup/           # контракт проектной памяти (AGENTS.md, .ai/)
 │   ├── dandy-commit/
 │   ├── grill-me/
-│   ├── project-memory/
+│   ├── memory-protocol/
 │   └── wayfinder/
 ├── in-dev/                      # Не устанавливается и не применяется по умолчанию
 │   ├── autoprompt-workflow/
