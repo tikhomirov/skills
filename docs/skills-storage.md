@@ -2,13 +2,34 @@
 
 Единственный источник — постоянный клон репозитория. Тематическое дерево восстановлено по `ce70de5c`; новые скиллы добавляются в соответствующую категорию.
 
+## Установка набора скиллов
+
+```bash
+git clone https://github.com/tikhomirov/skills.git
+cd skills
+./install.sh --dry-run
+./install.sh
+```
+
+`install.sh` ставит общие скиллы (`bin/skills-install --global`) и подключает их агентам.
+
+Память, история, проектные области и автоматическая синхронизация скиллов — в отдельном проекте [AKS](https://github.com/tikhomirov/aks). Его `install.sh` разворачивает CLI `~/.local/bin/aks`, политики, SQLite-память, историю, адаптеры и фоновые задачи, а этот репозиторий подтягивает как источник скиллов.
+
+После установки AKS:
+
+```bash
+aks doctor
+aks project init      # в каталоге проекта
+aks recall "тема" --brief
+```
+
+Скиллы, созданные агентом через `aks skills learn`, лежат отдельно: `~/.config/aks/skills/{active,drafts,archive}`. Активные линкуются в каталоги агентов; черновики и архив агентам не видны. Это не заменяет тематическую коллекцию: AKS управляет скиллами с `origin: system`, `external` или `agent`.
+
 ```text
 skills/
 ├── engineering/
-│   ├── ai-docs-setup/           # контракт проектной памяти (AGENTS.md, .ai/)
 │   ├── dandy-commit/
 │   ├── grill-me/
-│   ├── memory-protocol/
 │   └── wayfinder/
 ├── in-dev/                      # Не устанавливается и не применяется по умолчанию
 │   ├── autoprompt-workflow/

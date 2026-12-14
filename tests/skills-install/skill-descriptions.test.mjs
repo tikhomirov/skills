@@ -57,7 +57,7 @@ test('each skill has non-empty description with Use when / Используй tr
   }
 
   // Пока часть legacy-скиллов без явного триггера — требуем триггер у всех,
-  // кроме известного долга; новые/переписанные (ai-docs-setup) в долг не входят.
+  // кроме известного долга.
   const allowedDebt = new Set([
     'skills/code/api-integrations/SKILL.md',
     'skills/code/laravel-strict/SKILL.md',
@@ -72,19 +72,10 @@ test('each skill has non-empty description with Use when / Используй tr
 
   const blocking = failures.filter((line) => {
     const rel = line.split(':')[0];
-    if (rel.endsWith('ai-docs-setup/SKILL.md')) return true;
     if (line.includes('empty description') || line.includes('missing YAML')) return true;
     if (line.includes('lacks') && allowedDebt.has(rel)) return false;
     return true;
   });
 
   assert.deepEqual(blocking, [], blocking.join('\n'));
-});
-
-test('ai-docs-setup description triggers on project memory setup', () => {
-  const file = path.join(skillsRoot, 'engineering/ai-docs-setup/SKILL.md');
-  const result = readDescription(file);
-  assert.ok(result.ok, result.reason);
-  assert.match(result.description, /Use when/i);
-  assert.match(result.description, /AGENTS\.md|\.ai\//);
 });

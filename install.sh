@@ -1,17 +1,55 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 REPO_URL="https://github.com/tikhomirov/skills.git"
-TMP_DIR="$(mktemp -d /tmp/skills-install-XXXXXX)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DRY_RUN=0
+PASSTHRU=()
 
-cleanup() {
-    rm -rf "$TMP_DIR"
-}
-trap cleanup EXIT
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY_RUN=1; PASSTHRU+=("$arg") ;;
+    --help|-h)
+      cat <<'EOF'
+Skills installer
 
-echo "⬇ Downloading skills from $REPO_URL..."
-git clone --depth 1 "$REPO_URL" "$TMP_DIR" > /dev/null 2>&1
+Usage:
+  ./install.sh [--dry-run] [skill ...]
 
-"$TMP_DIR/bin/skills-install" "$@"
+Installs the skill collection globally. For AKS memory, history and automatic
+skill syncing, install https://github.com/tikhomirov/aks instead.
+EOF
+      exit 0
+      ;;
+    *) PASSTHRU+=("$arg") ;;
+  esac
+done
 
-echo "✨ All set! Your AI coding agents now have access to the skills."
+if [ -x "$SCRIPT_DIR/bin/skills-install" ]; then
+  SRC="$SCRIPT_DIR"
+else
+  if [ "$DRY_RUN" -eq 1 ]; then
+    SRC="$(mktemp -d "${TMPDIR:-/tmp}/skills-install-XXXXXX")"
+    trap 'rm -rf "$SRC"' EXIT
+    echo "⬇ Checking installer from $REPO_URL (dry-run)..."
+  else
+    SRC="${SKILLS_REPO_DIR:-$HOME/.local/share/skills/repo}"
+    if [ -d "$SRC/.git" ]; then
+      echo "⬆ Updating $SRC..."
+      git -C "$SRC" pull --ff-only >/dev/null 2>&1 || echo "! Не удалось обновить, использую текущую версию."
+    fi
+  fi
+  if [ ! -x "$SRC/bin/skills-install" ]; then
+    echo "⬇ Downloading skills from $REPO_URL..."
+    mkdir -p "$(dirname "$SRC")"
+    git clone --depth 1 "$REPO_URL" "$SRC" >/dev/null 2>&1
+  fi
+fi
+
+ARGS=(--global)
+for arg in "${PASSTHRU[@]:-}"; do
+  [ -n "$arg" ] || continue
+  [ "$arg" = "--global" ] || [ "$arg" = "-g" ] || ARGS+=("$arg")
+done
+
+node "$SRC/bin/skills-install" "${ARGS[@]}"

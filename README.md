@@ -18,18 +18,39 @@ Do not activate them, rely on their instructions or install them by default. Wor
 
 ### 1. Install once
 
-You need **Node.js 20+** and Git. Obsidian is not required to install the skill collection.
+You need **Node.js 20+** and Git. Obsidian is not required.
 
 ```bash
 git clone https://github.com/tikhomirov/skills.git
 cd skills
-npm ci
-npm link
-skills-install --global --link-source --dry-run
-skills-install --global --link-source
+./install.sh --dry-run
+./install.sh
 ```
 
-Already cloned? Start with `cd skills`. `npm link` puts the executable helpers on your PATH; `skills-install` installs the agent instructions. If linking fails due to permissions, use a user-owned Node.js installation rather than running the whole setup with sudo.
+`install.sh` installs the skill collection globally and links it to the detected agents.
+
+Memory, history and automatic skill syncing are provided by a separate project — **[tikhomirov/aks](https://github.com/tikhomirov/aks)** (Agent Knowledge System). Install it separately:
+
+```bash
+git clone https://github.com/tikhomirov/aks.git
+cd aks
+./install.sh
+```
+
+Installing AKS also syncs this collection as a skill source, so you usually do not need to run both installers.
+
+Already cloned? Start with `cd skills`. If linking fails due to permissions, use a user-owned Node.js installation rather than running the whole setup with sudo.
+
+### 2. Project setup
+
+AKS adds the project layer. Inside a project, after installing AKS:
+
+```bash
+aks project init
+aks doctor --project
+```
+
+This creates `AGENTS.md`, `.ai/`, registers the project and links project skills. Agents get a short bootstrap (`~/.config/aks/policy/bootstrap.md`); deeper memory is loaded only on demand with `aks recall` or `aks history`.
 
 ## 📦 Included Skills and Frameworks
 
@@ -49,8 +70,6 @@ Verify recommendations and actual diffs before and after changes. Do not use the
 | **`dandy-style`** | Dandy Code philosophy and 22 structured recipes for clean, idiomatic, readable PHP/Laravel code without unnecessary boilerplate. | `skills/code/dandy-style` |
 | **`dandy-design`** | Concise MUST / SHOULD / NEVER rules for building accessible, responsive, fast, and delightful user interfaces. | `skills/ui-ux/dandy-design` |
 | **`dandy-commit`** | Pre-commit git diff inspector to eliminate style drift, duplicate abstractions, and noisy AI-generated code smells before pushing. | `skills/engineering/dandy-commit` |
-| **`memory-protocol`** | Shared memory protocol for all agents: global `Memory/` + project `.ai/Memory/`, one fact per file with a `MEMORY.md` index. | `skills/engineering/memory-protocol` |
-| **`ai-docs-setup`** | Agent entry points and documentation placement. | `skills/engineering/ai-docs-setup` |
 
 ---
 
@@ -61,15 +80,23 @@ Verify recommendations and actual diffs before and after changes. Do not use the
 curl -sSL https://raw.githubusercontent.com/tikhomirov/skills/main/install.sh | bash -s -- --global
 ```
 
-### Install Into Current Project Only
+### Install With AKS Memory (recommended)
 ```bash
-curl -sSL https://raw.githubusercontent.com/tikhomirov/skills/main/install.sh | bash
+git clone https://github.com/tikhomirov/aks.git
+cd aks
+./install.sh
 ```
 
-### Install Specific Skills Only
+AKS installs itself and syncs this skills collection as a source.
+
+### Install Into Current Project Only
 ```bash
-curl -sSL https://raw.githubusercontent.com/tikhomirov/skills/main/install.sh | bash -s -- --global obsidian laraway
+git clone https://github.com/tikhomirov/skills.git
+cd skills
+./bin/skills-install
 ```
+
+`install.sh` installs globally. For selective skills use the CLI after cloning: `./bin/skills-install --global obsidian laraway`.
 
 ---
 
@@ -104,9 +131,21 @@ Supported agent paths:
 
 ---
 
-## Thematic storage and shared source
+## The AKS layer
 
-See [skills storage](docs/skills-storage.md) for the full category tree and safe multi-agent symlinks. For a persistent clone: `./bin/skills-install --global --link-source --dry-run`, then repeat without `--dry-run`. Existing conflicting skills are never replaced in this mode. Zed integration depends on its agent; see the guide.
+AKS lives in a separate repository: [tikhomirov/aks](https://github.com/tikhomirov/aks). It provides local memory, history search, project scopes, skills curation and background jobs, and can sync this collection as a skill source.
+
+```bash
+aks remember "Предпочитаю Pest" --scope global --type preference --key testing.framework
+aks recall "какой тест-раннер?" --brief
+aks history "что решили по деплою" --brief
+aks project init
+aks skills sync
+```
+
+See the [AKS guide](https://github.com/tikhomirov/aks/blob/main/docs/aks.md).
+
+Thematic storage, category tree and safe multi-agent symlinks: [docs/skills-storage.md](docs/skills-storage.md).
 
 Experimental entries live under `skills/in-dev/` and are excluded from discovery and installation.
 
@@ -121,11 +160,13 @@ skills/
 │   ├── seo/                     # One directory + SKILL.md per skill
 │   ├── tools/                   # Search and skill discovery
 │   └── ui-ux/                   # Design and frontend
-├── Memory/                      # Shared memory of all agents (MEMORY.md + facts)
+├── Memory/                      # Versioned shared knowledge (MEMORY.md + facts)
 ├── bin/                         # Executable entry points only
 │   └── skills-install
 ├── src/
 │   └── skills-install/          # Multi-agent skills installer
+├── docs/
+│   └── skills-storage.md
 ├── tests/
 │   ├── check.mjs                # Syntax checker, invoked by npm run check / make check
 │   └── skills-install/          # Installer tests
