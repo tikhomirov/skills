@@ -28,9 +28,7 @@ aks recall "тема" --brief
 ```text
 skills/
 ├── engineering/
-│   ├── dandy-commit/
-│   ├── grill-me/
-│   └── wayfinder/
+│   └── dandy-commit/
 ├── in-dev/                      # Не устанавливается и не применяется по умолчанию
 │   ├── autoprompt-workflow/
 │   ├── code-improvement/
@@ -49,8 +47,8 @@ skills/
 │   ├── geo-aeo-llm-poisk/
 │   ├── seo-getting-started/
 │   └── seo-audit-tehnicheskiy-kontentnyy/
-├── tools/{find-skills,obsidian,web-search}/
-└── ui-ux/{dandy-design,frontend-skill,frontend-ui-ux-design}/
+└── ui-ux/
+    └── dandy-design/
 ```
 
 Каждый конечный каталог содержит `SKILL.md`, а при необходимости — `recipes/`, `references/`, скрипты. Категории не являются скиллами. Имена конечных каталогов уникальны; установщик ищет их рекурсивно, но не заходит в содержимое найденного скилла, скрытые каталоги и `in-dev`.
