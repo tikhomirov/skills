@@ -1,7 +1,6 @@
 # Agent Skills Collection
 
 ## Карта
-- `Memory/` — версионируемая общая память и знания (один факт — один файл, индекс `MEMORY.md`). Оперативная память агентов — локальная AKS (`aks recall`), проект — `.ai/`.
 - Внутренние скиллы системы (`memory-protocol`, `ai-docs-setup`) живут в отдельном репозитории [tikhomirov/aks](https://github.com/tikhomirov/aks). Здесь только набор предметных скиллов.
 - `skills/{code,engineering,seo,ui-ux}/<skill>/SKILL.md` — тематические источники; один скилл — один каталог. Подключение агентов: `docs/skills-storage.md`.
   - **engineering** — методология и рабочие процессы (как работать: протоколы, практики, организация работы).

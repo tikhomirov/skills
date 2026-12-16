@@ -158,7 +158,6 @@ skills/
 │   ├── in-dev/                  # Experiments; never installed
 │   ├── seo/                     # One directory + SKILL.md per skill
 │   └── ui-ux/                   # Design and frontend
-├── Memory/                      # Versioned shared knowledge (MEMORY.md + facts)
 ├── bin/                         # Executable entry points only
 │   └── skills-install
 ├── src/
