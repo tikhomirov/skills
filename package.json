@@ -18,7 +18,6 @@
     "bin",
     "src",
     "tests/check.mjs",
-    "skill.sh",
     "install.sh",
     "README.md",
     "README.ru.md"

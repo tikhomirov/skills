@@ -170,7 +170,6 @@ skills/
 │   └── skills-install/          # Installer tests
 ├── Makefile                     # Developer shortcuts
 ├── install.sh                   # Remote one-line curl installer
-├── skill.sh                     # Compatibility wrapper for skills-install
 └── README.md
 ```
 
