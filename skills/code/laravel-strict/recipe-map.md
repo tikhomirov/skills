@@ -51,6 +51,7 @@ Use this map before loading any recipe. Load only what matches a real smell.
 | ---------------------------------------------------------------- | ----------------------- |
 | Want the full 16-point essentials + Livewire readiness checklist | `16-point-checklist.md` |
 | Quick audit of the project — boot providers, tests, style configs | `quick-audit.md`       |
+| Full review — known vulnerabilities and improvement paths for this stack | `recipes/dynamic-audit.md` |
 
 ## Loading limits
 

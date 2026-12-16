@@ -1,7 +1,7 @@
 ---
 name: laravel-strict
-description: Use Nuno Maduro's essentials and related Laravel best practices to review and improve PHP/Laravel code
-version: 1.0.0
+description: "Use when reviewing or improving PHP/Laravel code: Nuno Maduro's essentials, related Laravel best practices, and live checks for known vulnerabilities and current improvement paths"
+version: 1.1.0
 ---
 
 # Laravel Strict
@@ -21,7 +21,7 @@ First find a real problem in the project, diff, file, or code fragment. Then cho
 Workflow:
 
 1. Understand the context (the project's framework, version, conventions — read its `AGENTS.md`, `README.md`, `composer.json`, configs).
-2. Find weak spots (N+1, missing `#[Locked]`, mutable Carbon, missing tests, etc.).
+2. Find weak spots (N+1, missing `#[Locked]`, mutable Carbon, missing tests, etc.). For a full review also run live checks — `recipes/dynamic-audit.md`.
 3. Rank them and choose the most important ones.
 4. Explain why they matter.
 5. Select 1–3 relevant recipes from `recipe-map.md`.
@@ -40,7 +40,7 @@ Start with a shallow project scan:
 - inspect `app/Models/`, `app/Livewire/`, `app/Services/`, `tests/` for patterns;
 - choose a few representative files instead of scanning everything.
 
-This is not a full audit. The goal is to find 3–5 likely improvement areas.
+This is not a full audit. The goal is to find 3–5 likely improvement areas. When the user asks for a full review, extend it with the dynamic audit (`recipes/dynamic-audit.md`): `composer audit`, stack advisories, web search for current issues.
 
 Return:
 

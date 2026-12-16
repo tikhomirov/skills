@@ -60,7 +60,6 @@ test('each skill has non-empty description with Use when / Используй tr
   // кроме известного долга.
   const allowedDebt = new Set([
     'skills/code/api-integrations/SKILL.md',
-    'skills/code/laravel-strict/SKILL.md',
     'skills/code/laraway/SKILL.md',
     'skills/code/pest-testing/SKILL.md',
     'skills/code/wordpress-clean-plugin/SKILL.md',
