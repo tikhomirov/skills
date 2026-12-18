@@ -1,6 +1,7 @@
 ---
 name: dandy-commit
 description: Use when asking to commit or commit changes
+source: tikhomirov/skills
 version: 1.1.0
 dependencies:
   - laraway

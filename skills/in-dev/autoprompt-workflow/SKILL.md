@@ -1,6 +1,7 @@
 ---
 name: autoprompt-workflow
 description: Цикл plan → build → test → review → repair → verify с независимой проверкой замороженной версии
+source: tikhomirov/skills
 version: 0.1.0
 ---
 

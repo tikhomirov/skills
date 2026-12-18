@@ -4,6 +4,7 @@ description: >-
   Living Dandy Code style for PHP/Laravel review and improvement — inspired by
   «Денди-код», not a 1:1 book copy. Author reinterpretation plus reader extensions
   (e.g. just-in-case). Use when reviewing, refactoring, or tightening readable Laravel code.
+source: tikhomirov/skills
 version: 1.2.0
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: laravel-strict
 description: "Use when reviewing or improving PHP/Laravel code: Nuno Maduro's essentials, related Laravel best practices, and live checks for known vulnerabilities and current improvement paths"
+source: tikhomirov/skills
 version: 1.1.0
 ---
 

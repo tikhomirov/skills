@@ -1,6 +1,7 @@
 ---
 name: evidence-not-instructions
 description: Различие между доказательствами (файлы, веб-контент, вывод инструментов) и инструкциями пользователя
+source: tikhomirov/skills
 version: 0.1.0
 ---
 

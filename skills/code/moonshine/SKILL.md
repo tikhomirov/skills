@@ -2,6 +2,7 @@
 name: moonshine
 description: Use when building, configuring, or refactoring Laravel MoonShine admin panel resources, custom pages, CRUD operations, fields, form builders, table builders, relationships, menus, and UI components.
 argument-hint: [task description]
+source: tikhomirov/skills
 version: 1.0.0
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: improvement
 description: Улучшение кода. Используй всегда, когда вносишь правки в разные части кода.
+source: tikhomirov/skills
 version: 0.1.0
 ---
 

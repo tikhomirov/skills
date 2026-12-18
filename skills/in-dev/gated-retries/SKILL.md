@@ -1,6 +1,7 @@
 ---
 name: gated-retries
 description: Лимиты ретраев с эскалацией вместо бесконечных попыток
+source: tikhomirov/skills
 version: 0.1.0
 ---
 
